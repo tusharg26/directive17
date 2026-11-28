@@ -175,6 +175,14 @@ main>section:last-child,main>div:last-child,main>article:last-child{padding-bott
 .iris .sub{position:absolute;left:calc(var(--S) * .0652);right:0;top:calc(var(--cy) + var(--S) * .178);text-align:center;font-size:clamp(1.25rem,2.05vw,1.9rem);line-height:1.25;letter-spacing:-.01em;color:var(--bg);opacity:0;z-index:2;padding:0 var(--gut)}
 .iris .icue{position:absolute;left:var(--gut);bottom:28px;width:44px;height:44px;border-radius:50%;background:transparent;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;color:var(--deep);z-index:3;transition:box-shadow .3s,opacity .3s}
 .iris .icue:hover{box-shadow:inset 0 0 0 1.5px var(--deep)}
+/* home: a link card in the bottom-right corner of the first screen (site.json "home_link"): the event's title over "Please join us!";
+   its foot level with the scroll arrow on the left; fades with the arrow as the cover animation starts */
+.iris .hlink{position:absolute;right:var(--gut);bottom:28px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:11px 20px 12px;border-radius:18px;box-shadow:inset 0 0 0 1.5px var(--line);background:rgba(251,247,236,.6);color:var(--deep);text-decoration:none;z-index:3;transition:box-shadow .3s,background-color .3s,color .3s,opacity .3s}
+.iris .hlink .hl-t{font-family:var(--serif);font-size:clamp(1.05rem,1.35vw,1.25rem);font-weight:600;letter-spacing:-.01em;line-height:1.15;white-space:nowrap}
+.iris .hlink .hl-x{display:inline-flex;align-items:center;gap:.45em;font-family:var(--sans);font-size:.88rem;font-weight:600;letter-spacing:.01em;line-height:1.3;color:var(--accenttext);white-space:nowrap;transition:color .3s}
+.iris .hlink svg{width:.72em;height:.72em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.iris .hlink:hover{background:var(--deep);color:var(--bg);box-shadow:inset 0 0 0 1.5px var(--deep)}.iris .hlink:hover .hl-x{color:var(--bg)}.iris .hlink:hover svg{transform:translate(2px,-2px)}
+.iris .hlink:focus-visible{outline:2px solid var(--accenttext);outline-offset:3px}
 .iris .icue svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:icue 2.4s ease-in-out infinite}
 @keyframes icue{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 .lw{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em 0 .26em;margin:-.04em 0 -.26em}

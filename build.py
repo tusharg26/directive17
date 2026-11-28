@@ -345,13 +345,19 @@ if newest:
                f'    <span class="tag"><i></i>New post &middot; {esc(BLOG["kicker"])}</span>\n'
                f'    <span><span class="np-title">{esc(newest["title"])}</span><span class="np-ex">{esc(newest["excerpt"])}</span></span>\n'
                f'    <span class="when">{long_date(newest["date"])}<b>Read &rarr;</b></span>\n  </a>')
+# optional link in the bottom-right corner of the first screen (site.json "home_link": {"title" (optional), "text", "url"}); opens in a new tab
+_hl = site.get("home_link") or {}
+homelink = (f'\n  <a class="hlink" id="hlink" href="{esc(_hl["url"])}" target="_blank" rel="noopener">'
+            + (f'<span class="hl-t">{esc(_hl["title"])}</span>' if _hl.get("title") else "")
+            + f'<span class="hl-x">{esc(_hl["text"])}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></span></a>'
+            ) if _hl.get("url") and _hl.get("text") else ""
 home = f"""
 <section class="iris" id="iris"><div class="stick" id="irisStick">
   <canvas class="skyc" aria-hidden="true"></canvas>
   <div class="ens" id="ens"><img src="/images/logos/enso-hd.webp" alt="" width="{ENSO_HD[0]}" height="{ENSO_HD[1]}" fetchpriority="high"></div>
   <div class="hc"><h1 id="heroH">{hero_h}</h1></div>
   <p class="sub" id="heroSub">{esc(site["subline"])}</p>
-  <button class="icue" id="cue" type="button" aria-label="Scroll down"><svg viewBox="0 0 16 16"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5"/></svg></button>
+  <button class="icue" id="cue" type="button" aria-label="Scroll down"><svg viewBox="0 0 16 16"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5"/></svg></button>{homelink}
 </div></section>
 
 <section class="notesec"><div class="wrap">

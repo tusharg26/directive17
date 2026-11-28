@@ -348,7 +348,7 @@
 
   // home cover: the enso grows past the edges and turns; the page turns forest; the subline arrives
   if (iris) {
-    var ens = $('#ens'), stage = $('#irisStick'), hh = $('#heroH'), sub = $('#heroSub'), cue = $('#cue');
+    var ens = $('#ens'), stage = $('#irisStick'), hh = $('#heroH'), sub = $('#heroSub'), cue = $('#cue'), hlink = $('#hlink');
     if (cue) cue.addEventListener('click', function () { scrollTo({ top: iris.offsetHeight - innerHeight, behavior: RM ? 'auto' : 'smooth' }); });
     hooks.push(function () {
       var r = iris.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
@@ -357,6 +357,7 @@
       stage.classList.toggle('dk', p > .36);
       hh.style.transform = 'scale(' + (1 - p * .16) + ')';
       if (cue) { cue.style.opacity = 1 - clamp(p * 7); cue.style.pointerEvents = p > .1 ? 'none' : ''; }
+      if (hlink) { hlink.style.opacity = 1 - clamp(p * 7); hlink.style.pointerEvents = p > .1 ? 'none' : ''; hlink.style.visibility = p > .15 ? 'hidden' : ''; }
       var so = clamp((p - .46) / .2); sub.style.opacity = so; sub.style.transform = 'translateY(' + ((1 - so) * 16) + 'px)';
     });
   }
