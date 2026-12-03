@@ -746,12 +746,12 @@ for i, c in enumerate(with_pages):
     body = f"""<div class="ov-page"><div class="wrap">
   <a class="back fade" style="--d:0s" href="../companies.html">&larr; All companies</a>
   <div class="ov-grid">
-    <div class="ov-left"><div class="ov-logo{" dk" if c["dark"] else ""} fade" style="--d:.05s"><img src="/images/{c["logo"]}" alt="{esc(c["show"])} logo" style="width:{c.get("page_logo_width", "240px")};height:auto" loading="lazy" decoding="async"></div>
+    <div class="ov-left"><div class="ov-logo{" dk" if c["dark"] else ""} fade" style="--d:.05s;view-transition-name:co-{c["slug"]}"><img src="/images/{c["logo"]}" alt="{esc(c["show"])} logo" style="width:{c.get("page_logo_width", "240px")};height:auto" loading="lazy" decoding="async"></div>
       <h1 class="ov-name">{words(c["show"])}</h1></div>
     <div class="ov-body">{"".join(f"<p>{esc(p, quote=False)}</p>" for p in c["paras"])}{site_link}</div>
   </div>
   <a class="next rv" href="{nc["slug"]}.html"><div><div class="label" style="margin-bottom:14px">Next company</div><div class="big">{esc(nc["show"])} &rarr;</div></div>
-    <div class="nt{" dk" if nc["dark"] else ""}"><img src="/images/{nc["logo"]}" alt="{esc(nc["show"])} logo" style="width:{nc.get("thumb_logo_width", "80px")};height:auto" loading="lazy" decoding="async"></div></a>
+    <div class="nt{" dk" if nc["dark"] else ""}" style="view-transition-name:co-{nc["slug"]}"><img src="/images/{nc["logo"]}" alt="{esc(nc["show"])} logo" style="width:{nc.get("thumb_logo_width", "80px")};height:auto" loading="lazy" decoding="async"></div></a>
 </div></div>
 """
     about = {"@type": "Organization", "name": c["show"], "description": " ".join(c["paras"])}

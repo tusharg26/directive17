@@ -124,7 +124,8 @@ main{position:relative;z-index:1}
 .soft{color:var(--mutedtext)}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.26em;margin-bottom:-.26em}
 .done .w,.done .lw{overflow:visible}
-.w>span{display:inline-block;transform:translateY(105%);filter:blur(10px);opacity:0;transition:transform 1.1s var(--ease),filter 1.1s var(--ease),opacity .8s;transition-delay:calc(var(--d,0s) + var(--i)*70ms)}
+/* headline words rise out of the line; the cascade is capped at .25s so even a long title has settled by about .8s */
+.w>span{display:inline-block;transform:translateY(105%);opacity:0;transition:transform .55s var(--ease),opacity .4s;transition-delay:calc(var(--d,0s) + min(var(--i)*70ms,.25s))}
 .shown .w>span{transform:none;filter:none;opacity:1}
 .rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
@@ -293,7 +294,7 @@ main>section:last-child,main>div:last-child,main>article:last-child{padding-bott
 .card.rv,.ov-page .rv{transform:translateY(14px);transition:opacity .4s var(--ease),transform .45s var(--ease);transition-delay:var(--d,0s)}
 .card.rv.in,.ov-page .rv.in{opacity:1;transform:none}
 .ov-page .fade{transition-duration:.45s}
-.ov-page .w>span{transition-duration:.55s,.55s,.4s;transition-delay:calc(var(--i)*40ms)}
+.ov-page .w>span{transition-duration:.55s,.4s;transition-delay:calc(var(--i)*40ms)}
 .card .ov{font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accenttext);white-space:nowrap;opacity:.0;transform:translateX(-8px);transition:opacity .4s,transform .5s var(--ease)}
 .card:hover .ov{opacity:1;transform:none}
 @media (hover:none){.card .ov{opacity:1;transform:none}}
@@ -510,6 +511,15 @@ body.menu-open{overflow:hidden;padding-right:var(--sbw,0px)}
 .bar{view-transition-name:site-bar}
 ::view-transition-old(root){animation:.2s ease-out both vtout}
 ::view-transition-new(root){animation:.34s ease-out both vtin}
+/* company pages: the "Next company" tile grows into the next page's logo tile. Each tile is named co-<slug> in build.py,
+   so a matched pair moves as one; a tile with no partner on the other page simply fades with the page. */
+.ov-logo,.next .nt{view-transition-class:co-logo}
+::view-transition-group(*.co-logo){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.7,.1,1)}
+::view-transition-old(*.co-logo){animation:none;opacity:0}
+::view-transition-new(*.co-logo){animation:none;width:100%;height:100%;object-fit:cover}
+::view-transition-old(*.co-logo):only-child{opacity:1;animation:.2s ease-out both vtout}
+::view-transition-new(*.co-logo):only-child{animation:.34s ease-out both vtin}
+html:active-view-transition .ov-logo.fade{opacity:1;transition:none}
 @keyframes vtout{to{opacity:0}}
 @keyframes vtin{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
