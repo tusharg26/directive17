@@ -340,7 +340,7 @@ hero_h = " ".join(f'<span class="lw" style="--i:{i}"><span>{esc(w)}</span></span
 hero_h += ' <span class="s2">' + " ".join(f'<span class="lw" style="--i:{i + len(tw) - 2}"><span>{esc(w)}</span></span>'
                                         for i, w in enumerate(tw[-2:])) + "</span>"
 newpost = ""
-if newest:
+if newest and site.get("home_new_post", True):          # site.json "home_new_post": false hides the home-page new-post line
     newpost = (f'\n  <a class="newpost" href="blog/{newest["slug"]}.html">\n'
                f'    <span class="tag"><i></i>New post &middot; {esc(BLOG["kicker"])}</span>\n'
                f'    <span><span class="np-title">{esc(newest["title"])}</span><span class="np-ex">{esc(newest["excerpt"])}</span></span>\n'
@@ -452,7 +452,7 @@ t, d = pmeta("philosophy")
 page("philosophy.html", "philosophy", t, d, phil, current="/philosophy.html",
      lds=[crumbs(HOME_CRUMB, (seo["pages"]["philosophy"]["crumb"], URL + "/philosophy.html"))])
 
-# ---------------- investment verticals: /verticals.html (a ring of nine circles) + a page for each vertical
+# ---------------- the vertical (Happiness): /verticals.html (a ring of its ten themes) + a page for each theme
 import math
 V_ = site["verticals_page"]
 _vn = len(V_["items"])
@@ -505,15 +505,15 @@ for i, v in enumerate(V_["items"]):
         f'<li><a class="{"on" if k == i else ""}" href="{x["slug"]}.html" title="{esc(x["name"])}" aria-label="{esc(x["name"])}"'
         f'{" aria-current=" + chr(34) + "page" + chr(34) if k == i else ""}>{k + 1:02d}</a></li>' for k, x in enumerate(V_["items"])) + "</ol>"
     body = f"""<div class="vpage2"><div class="wrap">
-  <a class="back fade" href="../verticals.html">&larr; All verticals</a>
+  <a class="back fade" href="../verticals.html">&larr; All themes</a>
   {strip}
   <div class="vhead2"><div class="vbig fade"><span>{i + 1:02d}</span></div>
-    <div><div class="label tl fade">{esc(V_["kicker"])}</div><h1 class="h1">{words(v["name"])}</h1></div></div>
+    <div><div class="label tl fade">{esc(V_["kicker"])} &middot; Theme {i + 1:02d}</div><h1 class="h1">{words(v["name"])}</h1>{f'<p class="vtag fade" style="--d:.5s">{esc(v["tagline"])}</p>' if v.get("tagline") else ""}</div></div>
   <div class="rv">{_vbullets(v)}</div>
-  <a class="next rv" href="{nv["slug"]}.html"><div><div class="label" style="margin-bottom:14px">Next vertical</div><div class="big">{esc(nv["name"])} &rarr;</div></div></a>
+  <a class="next rv" href="{nv["slug"]}.html"><div><div class="label" style="margin-bottom:14px">Next theme</div><div class="big">{esc(nv["name"])} &rarr;</div></div></a>
 </div></div>"""
-    page(f"verticals/{v['slug']}.html", "vertical", f'{v["name"]} — Investment Verticals — Directive 17',
-         f'{v["name"]}: ' + " ".join(v["bullets"][:2]), body, current="/verticals.html",
+    page(f"verticals/{v['slug']}.html", "vertical", f'{v["name"]} — {V_["kicker"]} — Directive 17',
+         f'{v["name"]}: ' + (v.get("tagline") or " ".join(v["bullets"][:2])), body, current="/verticals.html",
          lds=[crumbs(HOME_CRUMB, (seo["pages"]["verticals"]["crumb"], URL + "/verticals.html"),
                      (v["name"], URL + f"/verticals/{v['slug']}.html"))])
 
@@ -600,7 +600,7 @@ def _team_body():
     profiles = "".join(
         f'<article class="pf-src" id="pf-{p["i"]}"><div class="pf-ph">{_tcut(p, "", " loading=" + chr(34) + "lazy" + chr(34))}</div><div class="pf-tx">'
         f'<h2 class="nm">{esc(p["name"])}</h2><div class="ti">{esc(p["title"])}</div>'
-        '<div class="bio">' + "".join(f"<p>{esc(t)}</p>" for t in p["text"]) + "</div></div></article>" for p in _TWITH)
+        '<div class="bio">' + "".join(f"<p>{md_inline(t)}</p>" for t in p["text"]) + "</div></div></article>" for p in _TWITH)   # **bold** allowed in bios
     rest = "".join(f'<p class="pf-rest"><span class="nm">{esc(p["name"])}</span><span class="ti">{esc(p["title"])}</span></p>'
                    for p in TEAM if not p["bio"])
     return (f'<div class="hero team-hero"><div class="wrap"><div class="label tl fade" style="--d:.05s">{esc(T_["label"])}</div>'
@@ -896,8 +896,8 @@ _ll += [f"- [Why We Exist]({URL}/why.html): Most organizations begin with market
         f"- [A Note from the Founder]({URL}/founders-note.html): Joel Shapiro on why Directive 17 exists and what it invests in.",
         "", "## Companies", ""]
 _ll += [f"- [{c['show']}]({URL}/companies/{c['slug']}.html): {c['paras'][0]}" for c in with_pages]
-_ll += ["", "## Investment Verticals", "", f"- [Investment Verticals]({URL}/verticals.html): {V_['headline']}"]
-_ll += [f"- [{v['name']}]({URL}/verticals/{v['slug']}.html): " + " ".join(v["bullets"]) for v in V_["items"]]
+_ll += ["", "## The Vertical: Happiness", "", f"- [The Vertical]({URL}/verticals.html): Our only vertical is Happiness, in ten themes. {V_['headline']}"]
+_ll += [f"- [{v['name']}]({URL}/verticals/{v['slug']}.html): " + (v.get("tagline", "") + " " if v.get("tagline") else "") + " ".join(v["bullets"]) for v in V_["items"]]
 _ll += ["", "## Joel's Blogs", ""]
 _ll += [f"- [{p['title']}]({URL}/blog/{p['slug']}.html): {p['excerpt']}" for p in posts]
 write(OUT / "llms.txt", "\n".join(_ll) + "\n")

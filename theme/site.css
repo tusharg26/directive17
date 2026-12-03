@@ -651,11 +651,13 @@ html:active-view-transition .ov-logo.fade{opacity:1;transition:none}
 .vnote b{color:var(--deep)}
 /* each vertical on its own page */
 .vpage2{padding:var(--top) 0 var(--end)}
+/* a theme's one-line description, under its name */
+.vtag{margin-top:14px;max-width:52ch;font-size:clamp(1.08rem,1.45vw,1.3rem);line-height:1.45;color:var(--ink)}
 .vstrip{list-style:none;margin:6px 0 34px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .vstrip a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.08em;color:var(--deep);box-shadow:inset 0 0 0 1.5px var(--deep);transition:background .3s,color .3s}
 .vstrip a:hover{background:var(--panel)}
 .vstrip a.on{background:var(--deep);color:var(--accentdark)}
-@media (max-width:560px){.vstrip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}.vstrip a{width:100%;height:auto;aspect-ratio:1;max-width:40px;font-size:10px;letter-spacing:.02em}}
+@media (max-width:560px){.vstrip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.vstrip a{width:100%;height:auto;aspect-ratio:1;max-width:40px;font-size:10px;letter-spacing:.02em}}
 .vhead2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;margin-bottom:34px}
 .vhead2 .vbig{width:clamp(96px,11vw,150px);aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--deep);display:grid;place-items:center;font-family:var(--sans);font-weight:700;font-size:clamp(1.2rem,2vw,1.8rem);letter-spacing:.06em;color:var(--accenttext)}
 .vhead2 .h1{margin-top:12px}
@@ -686,8 +688,8 @@ main>.vpage:last-child{padding-bottom:0}
 @media (max-width:860px){.vpage .vh-grid,.vpage .vd-grid,.vpage .vd-end{grid-template-columns:minmax(0,1fr)}.vpage .vd-end .vd-close{margin-top:30px}.vpage .vd-q{margin-top:40px}}
 /* phones */
 @media (max-width:900px){
-  /* an even 3 x 3 grid — number circles with the name underneath */
-  .vpage .vring-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px}
+  /* an even grid of two columns — number circles with the name underneath (ten themes: five rows) */
+  .vpage .vring-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
   .vpage .vring-list li:last-child{grid-column:auto;width:auto}
   .vpage .vring .vc{aspect-ratio:auto;border-radius:0;box-shadow:none;background:transparent;padding:0;justify-content:flex-start;gap:10px}
   .vpage .vring .vn{width:100%;max-width:84px;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--deep);display:grid;place-items:center;margin:0;font-size:13px}
