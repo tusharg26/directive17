@@ -528,7 +528,7 @@ TA = json.loads(read(CONTENT / "team" / "art.json"))
 _TG = {g["slug"]: g for g in TA["people"]}
 _TAW, _TAH, _TK = TA["w"], TA["h"], TA["k"]
 _TCW, _TCH = TA["canvas"]
-TEAM = [dict(i=i, name=p["name"], slug=p["slug"], title=p["position"], text=p["bio"], bio=bool(p["bio"]), g=_TG[p["slug"]])
+TEAM = [dict(i=i, name=p["name"], slug=p["slug"], title=p["position"], email=p.get("email", ""), text=p["bio"], bio=bool(p["bio"]), g=_TG[p["slug"]])
         for i, p in enumerate(T_["people"])]
 _TWITH = [p for p in TEAM if p["bio"]]
 _TBY = {p["slug"]: p for p in TEAM}
@@ -561,7 +561,8 @@ def _thit(p, fig=False):                        # the clickable outline of a per
 
 
 def _tnames(p):
-    inner = f'<span class="nm">{_two_lines(p["name"])}</span><span class="ti">{esc(p["title"])}</span>'
+    inner = (f'<span class="nm">{_two_lines(p["name"])}</span><span class="ti">{esc(p["title"])}</span>'
+             + (f'<span class="em">{esc(p["email"])}</span>' if p["email"] else ""))   # email under the position (team.json "email")
     if p["bio"]:
         return f'<button type="button" class="pk-n" data-p="{p["i"]}">{inner}<span class="rb">Read bio{_AR_NE}</span></button>'
     return f'<div class="pk-n pk-off">{inner}</div>'
@@ -599,9 +600,11 @@ def _team_body():
             f'<button type="button" class="gv-next"><span class="gv-nn"></span>{_AR_R}</button></div></div>')
     profiles = "".join(
         f'<article class="pf-src" id="pf-{p["i"]}"><div class="pf-ph">{_tcut(p, "", " loading=" + chr(34) + "lazy" + chr(34))}</div><div class="pf-tx">'
-        f'<h2 class="nm">{esc(p["name"])}</h2><div class="ti">{esc(p["title"])}</div>'
+        f'<h2 class="nm">{esc(p["name"])}</h2><div class="ti">{esc(p["title"])}'
+        + (f'<a class="pf-mail" href="mailto:{esc(p["email"])}">{esc(p["email"])}</a>' if p["email"] else "") + '</div>' +
         '<div class="bio">' + "".join(f"<p>{md_inline(t)}</p>" for t in p["text"]) + "</div></div></article>" for p in _TWITH)   # **bold** allowed in bios
-    rest = "".join(f'<p class="pf-rest"><span class="nm">{esc(p["name"])}</span><span class="ti">{esc(p["title"])}</span></p>'
+    rest = "".join(f'<p class="pf-rest"><span class="nm">{esc(p["name"])}</span><span class="ti">{esc(p["title"])}</span>'
+                   + (f'<a class="pf-mail" href="mailto:{esc(p["email"])}">{esc(p["email"])}</a>' if p["email"] else "") + '</p>'
                    for p in TEAM if not p["bio"])
     return (f'<div class="hero team-hero"><div class="wrap"><div class="label tl fade" style="--d:.05s">{esc(T_["label"])}</div>'
             f'<h1 class="h1">{words(T_["heading"])}</h1></div></div>\n'

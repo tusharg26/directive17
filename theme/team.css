@@ -127,3 +127,8 @@ main{overflow-anchor:none}   /* the page is moved by the script when a profile o
 .pf-rest{padding:22px 0;border-top:1px solid var(--line)}
 .tgjs .pf-list{display:none}
 html:not(.tgjs) .rb,html:not(.tgjs) .gp-solo,html:not(.tgjs) .gp-wash{display:none}html:not(.tgjs) .tg .pk-n,html:not(.tgjs) .tg .gp-hit{cursor:default}
+/* emails (team.json "email"): small, under the position in each name block; a link in the opened profile and the no-script list */
+.team .em{display:block;margin-top:4px;font-family:var(--sans);font-size:.84rem;font-weight:500;line-height:1.35;color:var(--mutedtext);letter-spacing:.005em;overflow-wrap:anywhere}
+.team .pf-mail{display:inline-block;margin-left:1.1em;font-family:var(--sans);font-size:.88em;font-weight:600;letter-spacing:0;color:var(--deep);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;transition:text-decoration-color .3s,color .3s}
+.team .pf-mail:hover{color:var(--accenttext);text-decoration-color:currentColor}
+@media (max-width:760px){.team .ti .pf-mail{display:block;margin:.35em 0 0}.gp-pc .em{font-size:clamp(.66rem,2.9vw,.8rem);margin-top:3px}}
