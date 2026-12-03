@@ -508,7 +508,7 @@ for i, v in enumerate(V_["items"]):
   <a class="back fade" href="../verticals.html">&larr; All themes</a>
   {strip}
   <div class="vhead2"><div class="vbig fade"><span>{i + 1:02d}</span></div>
-    <div><div class="label tl fade">{esc(V_["kicker"])} &middot; Theme {i + 1:02d}</div><h1 class="h1">{words(v["name"])}</h1>{f'<p class="vtag fade" style="--d:.5s">{esc(v["tagline"])}</p>' if v.get("tagline") else ""}</div></div>
+    <div><h1 class="h1">{words(v["name"])}</h1>{f'<p class="vtag fade" style="--d:.5s">{esc(v["tagline"])}</p>' if v.get("tagline") else ""}</div></div>
   <div class="rv">{_vbullets(v)}</div>
   <a class="next rv" href="{nv["slug"]}.html"><div><div class="label" style="margin-bottom:14px">Next theme</div><div class="big">{esc(nv["name"])} &rarr;</div></div></a>
 </div></div>"""

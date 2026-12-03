@@ -618,7 +618,10 @@ html:active-view-transition .ov-logo.fade{opacity:1;transition:none}
 .vring-wrap{margin-top:10px;display:flex;justify-content:center}
 .vring{position:relative;flex:none;width:min(860px,92vw);height:min(860px,92vw)}
 .vring .oe{position:absolute;left:29%;top:29%;width:42%;height:42%;object-fit:contain}
-.vring .oc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+/* the words in the enso: a serif title, sized with the ring, centred on the brush's open middle (which sits a little right of the
+   picture's centre because the stroke is heavier on the left) */
+.vring .oc{position:absolute;left:51.6%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;
+  font-family:var(--serif);font-size:min(36px,4vw);font-weight:600;letter-spacing:-.01em;text-transform:none;line-height:1.1;color:var(--deep)}
 .vring-list{list-style:none;margin:0;padding:0}
 .vring .vc{position:absolute;left:calc(var(--x) - 10.75%);top:calc(var(--y) - 10.75%);width:21.5%;height:21.5%;border-radius:50%;
   background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;
