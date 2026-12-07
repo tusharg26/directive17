@@ -1,5 +1,5 @@
 ---
-title: What is the Holonic backstory, learning how to turn my “Smart TV to a single channel, and becoming an AI expert in 24 months?
+title: What is the Holonic backstory? Learning how to turn my “Smart” TV into a single channel, and becoming an AI expert in 24 months.
 date: 2026-10-18
 excerpt: I Asked One Simple Question. Two Years and a Few Million Dollars Later, I Think I Finally Understand the Answer.
 ---
