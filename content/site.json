@@ -2,7 +2,7 @@
   "name": "Directive 17",
   "domain": "directive17.com",
   "tagline": "The Future Should Make Life Better.",
-  "subline": "Our only vertical: Happiness",
+  "subline": "Our only sector: Happiness",
   "contact_email": "info@directive17.com",
   "nav": [
     {
@@ -16,7 +16,7 @@
       "deg": 45
     },
     {
-      "label": "The Vertical",
+      "label": "Our Sector",
       "href": "/verticals.html",
       "deg": 90
     },
@@ -175,13 +175,13 @@
     "button": "Back home"
   },
   "verticals_page": {
-    "kicker": "Our Vertical: Happiness",
+    "kicker": "Our Sector: Happiness",
     "headline": "Investing in companies that make people smile, laugh, connect, and live better lives.",
     "intro": [
       "Our investment philosophy is simple: We believe making people’s lives better is not only a worthwhile mission, but also an extraordinary investment opportunity.",
       "We have one sector: Happiness. Below are its ten verticals, with examples of the businesses, products, and experiences we intend to invest in and build."
     ],
-    "centre": "Ten Themes",
+    "centre": "Ten Verticals",
     "items": [
       {
         "name": "The Everyday Happiness Economy",
@@ -337,7 +337,7 @@
           "Opportunities where creativity, absurdity, and commercial potential intersect.",
           "Investments that might change the world—or at least make it laugh."
         ],
-        "note": "Investment discipline: This theme will receive a very limited allocation of capital, with the same rigorous financial and operational underwriting applied to every other investment."
+        "note": "Investment discipline: This vertical will receive a very limited allocation of capital, with the same rigorous financial and operational underwriting applied to every other investment."
       }
     ],
     "difference": {

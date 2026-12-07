@@ -452,7 +452,7 @@ t, d = pmeta("philosophy")
 page("philosophy.html", "philosophy", t, d, phil, current="/philosophy.html",
      lds=[crumbs(HOME_CRUMB, (seo["pages"]["philosophy"]["crumb"], URL + "/philosophy.html"))])
 
-# ---------------- the vertical (Happiness): /verticals.html (a ring of its ten themes) + a page for each theme
+# ---------------- our sector (Happiness): /verticals.html (a ring of its ten verticals) + a page for each vertical
 import math
 V_ = site["verticals_page"]
 _vn = len(V_["items"])
@@ -505,12 +505,12 @@ for i, v in enumerate(V_["items"]):
         f'<li><a class="{"on" if k == i else ""}" href="{x["slug"]}.html" title="{esc(x["name"])}" aria-label="{esc(x["name"])}"'
         f'{" aria-current=" + chr(34) + "page" + chr(34) if k == i else ""}>{k + 1:02d}</a></li>' for k, x in enumerate(V_["items"])) + "</ol>"
     body = f"""<div class="vpage2"><div class="wrap">
-  <a class="back fade" href="../verticals.html">&larr; All themes</a>
+  <a class="back fade" href="../verticals.html">&larr; All verticals</a>
   {strip}
   <div class="vhead2"><div class="vbig fade"><span>{i + 1:02d}</span></div>
     <div><h1 class="h1">{words(v["name"])}</h1>{f'<p class="vtag fade" style="--d:.5s">{esc(v["tagline"])}</p>' if v.get("tagline") else ""}</div></div>
   <div class="rv">{_vbullets(v)}</div>
-  <a class="next rv" href="{nv["slug"]}.html"><div><div class="label" style="margin-bottom:14px">Next theme</div><div class="big">{esc(nv["name"])} &rarr;</div></div></a>
+  <a class="next rv" href="{nv["slug"]}.html"><div><div class="label" style="margin-bottom:14px">Next vertical</div><div class="big">{esc(nv["name"])} &rarr;</div></div></a>
 </div></div>"""
     page(f"verticals/{v['slug']}.html", "vertical", f'{v["name"]} — {V_["kicker"]} — Directive 17',
          f'{v["name"]}: ' + (v.get("tagline") or " ".join(v["bullets"][:2])), body, current="/verticals.html",
@@ -899,7 +899,7 @@ _ll += [f"- [Why We Exist]({URL}/why.html): Most organizations begin with market
         f"- [A Note from the Founder]({URL}/founders-note.html): Joel Shapiro on why Directive 17 exists and what it invests in.",
         "", "## Companies", ""]
 _ll += [f"- [{c['show']}]({URL}/companies/{c['slug']}.html): {c['paras'][0]}" for c in with_pages]
-_ll += ["", "## The Vertical: Happiness", "", f"- [The Vertical]({URL}/verticals.html): Our only vertical is Happiness, in ten themes. {V_['headline']}"]
+_ll += ["", "## Our Sector: Happiness", "", f"- [Our Sector]({URL}/verticals.html): Our only sector is Happiness, in ten verticals. {V_['headline']}"]
 _ll += [f"- [{v['name']}]({URL}/verticals/{v['slug']}.html): " + (v.get("tagline", "") + " " if v.get("tagline") else "") + " ".join(v["bullets"]) for v in V_["items"]]
 _ll += ["", "## Joel's Blogs", ""]
 _ll += [f"- [{p['title']}]({URL}/blog/{p['slug']}.html): {p['excerpt']}" for p in posts]
