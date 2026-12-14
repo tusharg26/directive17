@@ -38,32 +38,6 @@
     "thumb_logo_width": "55px"
   },
   {
-    "name": "HumanOS",
-    "group": "Proprietary & Current Investments",
-    "logo": "logos/humanos.webp",
-    "one_liner": "",
-    "url": "",
-    "slug": "humanos",
-    "overview_logo_bg": "dark",
-    "page_logo_width": "249px",
-    "orbit_logo_width": "65%",
-    "drawer_logo_width": "52%",
-    "thumb_logo_width": "84px"
-  },
-  {
-    "name": "Vector",
-    "group": "Proprietary & Current Investments",
-    "logo": "logos/vector.webp",
-    "one_liner": "",
-    "url": "",
-    "slug": "vector",
-    "overview_logo_bg": "dark",
-    "page_logo_width": "233px",
-    "orbit_logo_width": "61%",
-    "drawer_logo_width": "49%",
-    "thumb_logo_width": "78px"
-  },
-  {
     "name": "Vertical Longevity Pharmaceuticals",
     "group": "Proprietary & Current Investments",
     "logo": "logos/vlp.webp",
