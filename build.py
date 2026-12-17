@@ -423,6 +423,13 @@ _qw = _q.rsplit(" ", 1)          # the last word is set in italics: "...life bet
 _qlast = re.match(r"^(\w+)(.*)$", _qw[1])
 big_q = f'&ldquo;{esc(_qw[0])} <em>{esc(_qlast.group(1))}</em>{esc(_qlast.group(2))}&rdquo;'
 closing = " ".join(f"<span>{esc(s.strip())}</span>" for s in re.findall(r"[^.]+\.", P_["way"]["closing"]))
+# The Five Pillars section shows only while site.json philosophy_page.show_pillars is not false (hidden since Dec 2026)
+pillars = (f"""<section style="padding-top:10px"><div class="wrap">
+  <div class="label tl rv">{esc(P_["pillars_label"])}</div>
+  <h2 class="h2 rv" style="margin-top:14px">{esc(P_["pillars_intro"])}</h2>
+  <div class="five">{"".join(f'<div class="c rv" style="--d:{i * 0.08:.2f}s"><span class="n">{esc(p["num"])}</span><h3>{esc(p["title"])}</h3><p>{esc(p["body"])}</p></div>' for i, p in enumerate(site["home_pillars"]))}</div>
+</div></section>
+""" if P_.get("show_pillars", True) else "")
 phil = f"""
 <div class="hero"><div class="wrap">
   <div class="label tl fade" style="--d:.05s">{esc(P_["kicker"])}</div>
@@ -430,12 +437,7 @@ phil = f"""
   <div class="qgrid"><div class="q fade" style="--d:1.1s">{esc(P_["q1"])}</div><div class="q q2 fade" style="--d:1.4s">{esc(P_["q2"])}</div></div>
   <div class="answer fade" style="--d:1.8s">{esc(P_["answer"])}</div>
 </div></div>
-<section style="padding-top:10px"><div class="wrap">
-  <div class="label tl rv">{esc(P_["pillars_label"])}</div>
-  <h2 class="h2 rv" style="margin-top:14px">{esc(P_["pillars_intro"])}</h2>
-  <div class="five">{"".join(f'<div class="c rv" style="--d:{i * 0.08:.2f}s"><span class="n">{esc(p["num"])}</span><h3>{esc(p["title"])}</h3><p>{esc(p["body"])}</p></div>' for i, p in enumerate(site["home_pillars"]))}</div>
-</div></section>
-<section class="dark test"><canvas class="skyc" aria-hidden="true"></canvas><img class="wm" src="/images/logos/enso-hd.webp" alt="" loading="lazy" decoding="async"><div class="wrap" style="position:relative">
+{pillars}<section class="dark test"><canvas class="skyc" aria-hidden="true"></canvas><img class="wm" src="/images/logos/enso-hd.webp" alt="" loading="lazy" decoding="async"><div class="wrap" style="position:relative">
   <div class="label tl rv">{esc(P_["human_test"]["label"])}</div>
   <p style="color:var(--sageOnDark);font-size:1.02rem;margin-top:18px">{esc(P_["human_test"]["intro"])}</p>
   <div class="big-q rv" style="--d:.15s">{big_q}</div>
@@ -505,12 +507,12 @@ for i, v in enumerate(V_["items"]):
         f'<li><a class="{"on" if k == i else ""}" href="{x["slug"]}.html" title="{esc(x["name"])}" aria-label="{esc(x["name"])}"'
         f'{" aria-current=" + chr(34) + "page" + chr(34) if k == i else ""}>{k + 1:02d}</a></li>' for k, x in enumerate(V_["items"])) + "</ol>"
     body = f"""<div class="vpage2"><div class="wrap">
-  <a class="back fade" href="../verticals.html">&larr; All verticals</a>
+  <a class="back fade" href="../verticals.html">&larr; All themes</a>
   {strip}
   <div class="vhead2"><div class="vbig fade"><span>{i + 1:02d}</span></div>
     <div><h1 class="h1">{words(v["name"])}</h1>{f'<p class="vtag fade" style="--d:.5s">{esc(v["tagline"])}</p>' if v.get("tagline") else ""}</div></div>
   <div class="rv">{_vbullets(v)}</div>
-  <a class="next rv" href="{nv["slug"]}.html"><div><div class="label" style="margin-bottom:14px">Next vertical</div><div class="big">{esc(nv["name"])} &rarr;</div></div></a>
+  <a class="next rv" href="{nv["slug"]}.html"><div><div class="label" style="margin-bottom:14px">Next theme</div><div class="big">{esc(nv["name"])} &rarr;</div></div></a>
 </div></div>"""
     page(f"verticals/{v['slug']}.html", "vertical", f'{v["name"]} — {V_["kicker"]} — Directive 17',
          f'{v["name"]}: ' + (v.get("tagline") or " ".join(v["bullets"][:2])), body, current="/verticals.html",
@@ -891,7 +893,7 @@ _ll = ["# Directive 17", "", f"> {site['subline']} {site['tagline']}", "",
        "ask whether it can become a great business.", "",
        "## Pages", ""]
 _ll += [f"- [Why We Exist]({URL}/why.html): Most organizations begin with markets. We begin with people.",
-        f"- [Philosophy]({URL}/philosophy.html): The Five Pillars — happiness, health, trust, connection, human potential — and the Human Test.",
+        f"- [Philosophy]({URL}/philosophy.html): The Human Test and the Directive 17 Way.",
         f"- [Team]({URL}/team.html): The people behind Directive 17 — " + "; ".join(f"{p['name']}, {p['title']}" for p in TEAM) + ".",
         f"- [Companies]({URL}/companies.html): Portfolio companies. Different companies. One philosophy.",
         f"- [The Future We See]({URL}/future.html): What future is worth building?",
@@ -899,7 +901,7 @@ _ll += [f"- [Why We Exist]({URL}/why.html): Most organizations begin with market
         f"- [A Note from the Founder]({URL}/founders-note.html): Joel Shapiro on why Directive 17 exists and what it invests in.",
         "", "## Companies", ""]
 _ll += [f"- [{c['show']}]({URL}/companies/{c['slug']}.html): {c['paras'][0]}" for c in with_pages]
-_ll += ["", "## Our Sector: Happiness", "", f"- [Our Sector]({URL}/verticals.html): Our only sector is Happiness, in ten verticals. {V_['headline']}"]
+_ll += ["", "## Our Investment Sector: Happiness", "", f"- [The Themes]({URL}/verticals.html): Our only investment sector is Happiness, in ten themes. {V_['headline']}"]
 _ll += [f"- [{v['name']}]({URL}/verticals/{v['slug']}.html): " + (v.get("tagline", "") + " " if v.get("tagline") else "") + " ".join(v["bullets"]) for v in V_["items"]]
 _ll += ["", "## Joel's Blogs", ""]
 _ll += [f"- [{p['title']}]({URL}/blog/{p['slug']}.html): {p['excerpt']}" for p in posts]

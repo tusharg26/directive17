@@ -16,7 +16,7 @@
       "deg": 45
     },
     {
-      "label": "The Verticals",
+      "label": "The Themes",
       "href": "/verticals.html",
       "deg": 90
     },
@@ -124,7 +124,8 @@
         ]
       ],
       "closing": "Smile more. Laugh more. Love more. Learn more. Live better. Help others. Leave the world better than you found it."
-    }
+    },
+    "show_pillars": false
   },
   "future_page": {
     "kicker": "The Future We See",
@@ -175,13 +176,13 @@
     "button": "Back home"
   },
   "verticals_page": {
-    "kicker": "Our Sector: Happiness",
+    "kicker": "Our Investment Sector: Happiness",
     "headline": "Investing in companies that make people smile, laugh, connect, and live better lives.",
     "intro": [
       "Our investment philosophy is simple: We believe making people’s lives better is not only a worthwhile mission, but also an extraordinary investment opportunity.",
-      "We invest in one sector: Happiness. It spans ten verticals. Click any one to see the businesses, products, and experiences we intend to invest in and build."
+      "We invest in one sector: Happiness. It spans ten themes. Click any one to see the businesses, products, and experiences we intend to invest in and build."
     ],
-    "centre": "Ten Verticals",
+    "centre": "Ten Themes",
     "items": [
       {
         "name": "The Everyday Happiness Economy",
@@ -337,7 +338,7 @@
           "Opportunities where creativity, absurdity, and commercial potential intersect.",
           "Investments that might change the world—or at least make it laugh."
         ],
-        "note": "Investment discipline: This vertical will receive a very limited allocation of capital, with the same rigorous financial and operational underwriting applied to every other investment."
+        "note": "Investment discipline: This theme will receive a very limited allocation of capital, with the same rigorous financial and operational underwriting applied to every other investment."
       }
     ],
     "difference": {

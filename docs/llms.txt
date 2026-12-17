@@ -7,7 +7,7 @@ Directive 17 is a venture firm founded by Joel Shapiro. Every company begins wit
 ## Pages
 
 - [Why We Exist](https://directive17.com/why.html): Most organizations begin with markets. We begin with people.
-- [Philosophy](https://directive17.com/philosophy.html): The Five Pillars — happiness, health, trust, connection, human potential — and the Human Test.
+- [Philosophy](https://directive17.com/philosophy.html): The Human Test and the Directive 17 Way.
 - [Team](https://directive17.com/team.html): The people behind Directive 17 — Joel Shapiro, CEO and Founder; Bria Black, President and COO; Tushar Gidadhubli, Chief Administrative Officer; Stuart Jacobson, Chief Technology Officer; Avery Schuhardt, Chief Fun Officer; Dylan Werner, Intern.
 - [Companies](https://directive17.com/companies.html): Portfolio companies. Different companies. One philosophy.
 - [The Future We See](https://directive17.com/future.html): What future is worth building?
@@ -27,9 +27,9 @@ Directive 17 is a venture firm founded by Joel Shapiro. Every company begins wit
 - [General Fusion](https://directive17.com/companies/general-fusion.html): In 2002, Canadian physicist Dr. Michel Laberge founded General Fusion to develop a practical path to fusion energy. Clean Energy. Everywhere. Forever.
 - [Advocate](https://directive17.com/companies/advocate.html): Advocate is a team of expert Social Security disability specialists, backed by technology, who help you develop the strongest possible claim for SSI and SSDI. Holistic, ongoing support for your medical condition and expert help in Social Security disability benefits.
 
-## Our Sector: Happiness
+## Our Investment Sector: Happiness
 
-- [Our Sector](https://directive17.com/verticals.html): Our only sector is Happiness, in ten verticals. Investing in companies that make people smile, laugh, connect, and live better lives.
+- [The Themes](https://directive17.com/verticals.html): Our only investment sector is Happiness, in ten themes. Investing in companies that make people smile, laugh, connect, and live better lives.
 - [The Everyday Happiness Economy](https://directive17.com/verticals/the-everyday-happiness-economy.html): Making everyday life more enjoyable, fulfilling, and meaningful. Products and services that create everyday joy. Businesses that make ordinary moments extraordinary. Gifting, surprises, and random acts of kindness. Personal experiences that make people feel special. Lifestyle brands built around happiness and positivity. Affordable indulgences and little luxuries. Subscription businesses delivering recurring happiness. Innovative products that simplify and improve daily life.
 - [Human Connection, Belonging & Anti-Loneliness](https://directive17.com/verticals/human-connection-belonging-and-anti-loneliness.html): Creating friendships, communities, relationships, and meaningful connections. Platforms that help people build meaningful friendships. Experiences that bring strangers together. Community-building and social engagement businesses. Corporate employee connection and relocation programs. Intergenerational friendship and mentorship platforms. Dating, companionship, and relationship experiences. Programs combating isolation among seniors, young adults, and families. Technology that facilitates genuine human interaction rather than replacing it.
 - [Entertainment, Laughter & Humor](https://directive17.com/verticals/entertainment-laughter-and-humor.html): Comedy, satire, storytelling, and entertainment that makes people smile. Comedy, satire, and humor-driven entertainment. Live theater, shows, and unique performances. Film, television, and original content creation. Intellectual property development and monetization. Family entertainment and attractions.
