@@ -10,7 +10,7 @@ Words live in content/:
   content/companies.json   - portfolio: name, group, logo + logo sizes, website, dark/light logo tile
   content/companies/*.md   - each company's overview, one paragraph per blank-line-separated block
   content/pages/founders-note.md - the founder's note (also opens in place on the home page)
-  content/posts/*.md       - blog posts, filename YYYY-MM-DD-slug.md with frontmatter (title, date, excerpt)
+  content/posts/*.md       - blog posts, filename YYYY-MM-DD-slug.md with frontmatter (title, date, excerpt; optional order, series, pair, pair_label, pair_at)
   content/images/          - logos and images (copied to the site as-is)
   content/decks/           - encrypted investor decks (see tools/encrypt_deck.py)
 The look lives in theme/: site.css, site.js and fonts/ (copied to docs/assets/).
@@ -153,6 +153,10 @@ def parse_post(path):
         "date": meta.get("date", ""),
         "excerpt": meta.get("excerpt", ""),
         "order": int(meta.get("order", "0") or 0),
+        "series": meta.get("series", ""),          # optional small label above the title (e.g. a two-part series)
+        "pair": meta.get("pair", ""),              # optional slug of a companion post, linked from this one
+        "pair_label": meta.get("pair_label", "Read the companion post"),
+        "pair_at": meta.get("pair_at", "bottom"),  # top = under the byline, bottom = after the text
         "slug": slug,
         "html": html_body,
         "words": len(re.sub(r"<[^>]+>", " ", html_body).split()),
@@ -775,7 +779,7 @@ for p in posts:
     if m != month:
         rows.append(f'<div class="month rv">{m}</div>'); month = m
     rows.append(f'<a class="prow rv" href="{p["slug"]}.html" data-slug="{p["slug"]}"><div class="d">{as_date(p["date"]):%B} {as_date(p["date"]).day}</div>'
-                f'<div><h3>{wbr(tx(p["title"]))}</h3><p>{esc(p["excerpt"])}</p></div><div class="m">{minutes(p["words"])} MIN</div></a>')
+                f'<div>{f'<span class="ser">{tx(p["series"])}</span>' if p["series"] else ""}<h3>{wbr(tx(p["title"]))}</h3><p>{esc(p["excerpt"])}</p></div><div class="m">{minutes(p["words"])} MIN</div></a>')
 blog = f"""
 <div class="hero"><div class="wrap">
   <div class="label tl fade" style="--d:.05s">{tx(BLOG["kicker"])}</div>
@@ -806,12 +810,17 @@ for i, p in enumerate(posts):
               + (f'<a href="{older["slug"]}.html"><small>&larr; Previous</small><b>{wbr(md_inline(older["title"]))}</b></a>' if older else "<span></span>")
               + (f'<a class="r" href="{newer["slug"]}.html"><small>Next &rarr;</small><b>{wbr(md_inline(newer["title"]))}</b></a>' if newer else "")
               + "</div>")
+    _pp = next((x for x in posts if x["slug"] == p["pair"]), None) if p["pair"] else None
+    pair = (f'<a class="pair{" top" if p["pair_at"] == "top" else ""}" href="{_pp["slug"]}.html"><small>{tx(p["pair_label"])} &rarr;</small>'
+            f'<b>{wbr(md_inline(_pp["title"]))}</b></a>') if _pp else ""
     body = f"""
 <article class="article"><div class="wrap">
   <div class="head"><a class="back" href="index.html">&larr; All posts</a>
+  {f'<div class="label tl series fade" style="--d:.1s">{tx(p["series"])}</div>' if p["series"] else ""}
   <h1>{words(p["title"], fmt=wbr)}</h1>
-  <div class="byline fade" style="--d:.6s"><img src="/images/logos/enso-sm.webp" alt=""><span>{long_date(p["date"])} <span class="sep">&middot;</span> {minutes(p["words"])} min read</span><button class="share" type="button" data-share="{pu}" data-title="{esc(p["title"])}">Share</button></div></div>
+  <div class="byline fade" style="--d:.6s"><img src="/images/logos/enso-sm.webp" alt=""><span>{long_date(p["date"])} <span class="sep">&middot;</span> {minutes(p["words"])} min read</span><button class="share" type="button" data-share="{pu}" data-title="{esc(p["title"])}">Share</button></div>{pair if p["pair_at"] == "top" else ""}</div>
   <div class="prose">{p["html"]}</div>
+  {pair if p["pair_at"] != "top" else ""}
   {endmark(pu, p["title"])}
   {pn}
 </div></article>
