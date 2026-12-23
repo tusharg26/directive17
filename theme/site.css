@@ -722,3 +722,7 @@ main>.vpage:last-child{padding-bottom:0}
 .article .pair small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accenttext);font-weight:700;margin-bottom:8px}
 .article .pair b{display:block;font-size:1.08rem;line-height:1.3;color:var(--deep);font-weight:620}
 .article .pair:hover b{color:var(--accenttext)}
+/* a post made of two pieces (His & Hers): each piece's title inside the text */
+.prose h1{font-size:clamp(1.45rem,2.4vw,2.05rem);font-weight:650;letter-spacing:-.025em;line-height:1.1;color:var(--deep);margin:2.6em 0 .9em;padding-top:1.3em;border-top:2px solid var(--accent)}
+.prose > h1:first-child{margin-top:0;padding-top:0;border-top:0}
+.prose h1 + p em:only-child{color:var(--mutedtext)}

@@ -842,6 +842,16 @@ write(OUT / "joels-directive.html",
       '<script>location.replace("blog/stop-watching-start-creating.html")</script></head>'
       '<body style="background:#FBF7EC"></body></html>')
 
+# old links: the two His & Hers posts became one post (Dec 2026); anyone with an old link lands on the combined post
+for _old in ("traveling-with-your-wife", "traveling-with-my-husband"):
+    write(OUT / "blog" / f"{_old}.html",
+          '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+          '<title>His &amp; Hers: The Marital Travel Diaries — Directive 17</title>'
+          '<link rel="canonical" href="https://directive17.com/blog/his-and-hers-the-marital-travel-diaries.html">'
+          '<meta http-equiv="refresh" content="0; url=his-and-hers-the-marital-travel-diaries.html">'
+          '<script>location.replace("his-and-hers-the-marital-travel-diaries.html")</script></head>'
+          '<body style="background:#FBF7EC"></body></html>')
+
 # ---------------- 404 (root-relative links: GitHub Pages serves it at any path)
 NF = site["notfound_page"]
 nf = f"""
